@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangaNooda - Eng yirik manga kutubxonasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Umumiy stillar */
+        :root {
+            --primary: #1a56db; /* To'q ko'k */
+            --secondary: #111827; /* Qora */
+            --accent: #3b82f6; /* Ochiq ko'k */
+            --light: #f8fafc;
+            --dark: #111827;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --gradient: linear-gradient(135deg, #1a56db, #111827);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .search-bar {
+            flex: 0 1 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #374151;
+            font-size: 1rem;
+            background: #1f2937;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(26, 86, 219, 0.3);
+        }
+
+        .search-bar input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.4);
+            background: var(--accent);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .user-actions a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 86, 219, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--secondary);
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+            background: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.9) 0%, rgba(17, 24, 39, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            margin-bottom: 4rem;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.4);
+            background: white;
+        }
+
+        /* Sections */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 800;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* Manga grid */
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .manga-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+        }
+
+        .manga-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .manga-cover {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .manga-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .manga-card:hover .manga-cover img {
+            transform: scale(1.1);
+        }
+
+        .manga-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gradient);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .manga-info {
+            padding: 20px;
+        }
+
+        .manga-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--dark);
+        }
+
+        .manga-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .manga-rating {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .manga-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .read-btn {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .read-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
+        }
+
+        .bookmark-btn {
+            background: #f8fafc;
+            color: var(--text);
+            border: 2px solid #e5e7eb;
+        }
+
+        .bookmark-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .category {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid transparent;
+            font-weight: 600;
+        }
+
+        .category:hover, .category.active {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 86, 219, 0.3);
+        }
+
+        .category i {
+            font-size: 1.2rem;
+        }
+
+        /* Features */
+        .features {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 30px;
+            margin: 2rem 0;
+            border: 1px solid #e5e7eb;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 30px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: modalAppear 0.3s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .modal h2 {
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+
+        .form-actions button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 86, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8fafc;
+            color: var(--text);
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Manga Detail */
+        .manga-detail {
+            display: none;
+            padding: 3rem 0;
+        }
+
+        .manga-detail-content {
+            display: flex;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .manga-detail-poster {
+            flex: 0 0 300px;
+        }
+
+        .manga-detail-poster img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .manga-detail-info {
+            flex: 1;
+        }
+
+        .manga-detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .manga-detail-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.1) 0%, rgba(17, 24, 39, 0.05) 100%);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid rgba(26, 86, 219, 0.2);
+        }
+
+        .manga-detail-actions {
+            display: flex;
+            gap: 15px;
+            margin: 2.5rem 0;
+        }
+
+        .chapter-list {
+            margin-top: 3rem;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .chapter-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .chapter-item:hover {
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.05) 0%, rgba(17, 24, 39, 0.02) 100%);
+            transform: translateX(5px);
+        }
+
+        .chapter-item:last-child {
+            border-bottom: none;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 25px;
+            background: white;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0aec0;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 18px 25px;
+            background: white;
+            color: var(--text);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            border-left: 4px solid var(--success);
+            max-width: 350px;
+            font-weight: 600;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: #ef4444;
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-bar {
+                flex: 1;
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .manga-detail-content {
+                flex-direction: column;
+            }
+
+            .manga-detail-poster {
+                flex: 1;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 0;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .manga-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 20px;
+            }
+
+            .manga-detail-actions {
+                flex-direction: column;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .user-actions a {
+                justify-content: center;
+            }
+            
+            .manga-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .categories {
+                gap: 10px;
+            }
+            
+            .category {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .notification {
+                right: 15px;
+                left: 15px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showHome()">
+                    <i class="fas fa-book-open"></i>
+                    <span>MangaNooda</span>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Manga, autor yoki janr qidirish...">
+                    <button onclick="searchManga()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="user-actions">
+                    <a href="#" onclick="showLoginModal()"><i class="fas fa-user"></i> Kirish</a>
+                    <a href="#" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Ro'yxatdan o'tish</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="showHome()"><i class="fas fa-home"></i> Bosh Sahifa</a></li>
+                <li><a href="#" onclick="showTrending()"><i class="fas fa-fire"></i> Trend</a></li>
+                <li><a href="#" onclick="showNewReleases()"><i class="fas fa-star"></i> Yangi</a></li>
+                <li><a href="#" onclick="showCatalog()"><i class="fas fa-list"></i> Katalog</a></li>
+                <li><a href="#" onclick="showBookmarks()"><i class="fas fa-bookmark"></i> Saqlangan</a></li>
+                <li><a href="#" onclick="showHistory()"><i class="fas fa-history"></i> Tarix</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Home Page -->
+    <div id="home-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Manga Olamiga Xush Kelibsiz</h1>
+                <p>Dunyo bo'ylab eng yaxshi mangalarni kashf eting. 10,000+ mangalar, 24 soat yangilanish, bepul o'qish!</p>
+                <button class="cta-button" onclick="showCatalog()">Mangalarni Ko'rish</button>
+            </div>
+        </section>
+
+        <!-- Popular Manga -->
+        <section class="popular-manga">
+            <div class="container">
+                <h2 class="section-title">Mashhur Mangalar</h2>
+                <div class="manga-grid" id="popular-manga-grid">
+                    <!-- Manga cards will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="container">
+                <h2 class="section-title">Manga Janrlari</h2>
+                <div class="categories" id="categories-container">
+                    <!-- Categories will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section class="new-releases">
+            <div class="container">
+                <h2 class="section-title">Yangi Chiqqanlar</h2>
+                <div class="manga-grid" id="new-releases-grid">
+                    <!-- New releases will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Nima Uchun Bizni Tanlaysiz?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Keng Manga Kutubxonasi</h3>
+                        <p>10,000+ mangalar, manhva, manhua va boshqa komikslar. Har kuni yangi kontent qo'shiladi.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Barcha Qurilmalarda</h3>
+                        <p>Telefon, planshet yoki kompyuter - saytimiz barcha qurilmalarda mukammal ishlaydi.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Tez Yuklanadi</h3>
+                        <p>Optimallashtirilgan serverlar tufayli mangalar soniyalar ichida yuklanadi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Manga Detail Page -->
+    <div id="manga-detail-page" class="manga-detail">
+        <div class="container">
+            <a class="back-button" onclick="showHome()"><i class="fas fa-arrow-left"></i> Orqaga</a>
+            <div id="manga-detail-content">
+                <!-- Manga details will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('login-modal')">&times;</button>
+            <h2>Hisobingizga kiring</h2>
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="Email manzilingiz">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Parol</label>
+                <input type="password" id="login-password" placeholder="Parolingiz">
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="login()">Kirish</button>
+                <button class="btn-secondary" onclick="closeModal('login-modal')">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('register-modal')">&times;</button>
+            <h2>Yangi hisob yarating</h2>
+            <div class="form-group">
+                <label for="register-username">Foydalanuvchi nomi</label>
+                <input type="text" id="register-username" placeholder="Foydalanuvchi nomi">
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" placeholder="Email manzilingiz">
+            </div>
+            <div class="form-group">
+                <label for="register-password">Parol</label>
+                <input type="password" id="register-password" placeholder="Parol">
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="register()">Ro'yxatdan o'tish</button>
+                <button class="btn-secondary" onclick="closeModal('register-modal')">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MangaNooda</h3>
+                    <p>Dunyo bo'ylab eng yaxshi manga va komikslarni o'qish uchun eng yaxshi platforma.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Sayt Xaritasi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showHome()"><i class="fas fa-chevron-right"></i> Bosh Sahifa</a></li>
+                        <li><a href="#" onclick="showCatalog()"><i class="fas fa-chevron-right"></i> Manga Katalogi</a></li>
+                        <li><a href="#" onclick="showNewReleases()"><i class="fas fa-chevron-right"></i> Yangi Chiqqanlar</a></li>
+                        <li><a href="#" onclick="showTrending()"><i class="fas fa-chevron-right"></i> Trend Mangalar</a></li>
+                        <li><a href="#" onclick="showCategories()"><i class="fas fa-chevron-right"></i> Janrlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Yordam</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qo'llanma</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Qoidalar</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Maxfiylik</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Bog'lanish</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Obuna Bo'ling</h3>
+                    <p>Yangi mangalar haqida birinchi bo'lib xabardor bo'ling.</p>
+                    <div class="search-bar">
+                        <input type="text" id="subscribe-email" placeholder="Email manzilingiz">
+                        <button onclick="subscribe()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MangaNooda. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Manga ma'lumotlari
+        const mangaData = [
+            {
+                id: 1,
+                title: "One Piece",
+                cover: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974738700/one-piece-vol-103-9781974738700_hr.jpg",
+                chapters: 1085,
+                rating: 4.9,
+                status: "Davom etmoqda",
+                badge: "Trend",
+                description: "Monkey D. Luffy va uning ekipaji eng buyuk xazina - One Piece ni qidirishadi.",
+                author: "Eiichiro Oda",
+                genres: ["Action", "Adventure", "Comedy", "Fantasy"],
+                chaptersList: [
+                    { number: 1085, title: "Yangi dunyo siri", date: "2023-10-15" },
+                    { number: 1084, title: "Shanks harakati", date: "2023-10-08" },
+                    { number: 1083, title: "Katta jang", date: "2023-10-01" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Attack on Titan",
+                cover: "https://tse1.explicit.bing.net/th/id/OIP.gDgi8Q2MYKc-G8ZfW4KXjwHaK_?rs=1&pid=ImgDetMain&o=7&rm=3",
+                chapters: 139,
+                rating: 4.8,
+                status: "Tugagan",
+                badge: "Mashhur",
+                description: "Odamlar gigant titanlar hujumidan qochish uchun devorlar qurishadi.",
+                author: "Hajime Isayama",
+                genres: ["Action", "Drama", "Fantasy", "Horror"],
+                chaptersList: [
+                    { number: 139, title: "Oxiri", date: "2021-04-09" },
+                    { number: 138, title: "Qaror", date: "2021-03-09" },
+                    { number: 137, title: "Tashlab ketish", date: "2021-02-09" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Naruto",
+                cover: "https://i.pinimg.com/736x/55/20/46/55204654d36d0ca8afe34e9b2b99fc12.jpg",
+                chapters: 700,
+                rating: 4.7,
+                status: "Tugagan",
+                badge: "Klassik",
+                description: "Naruto Uzumaki Hokage bo'lish orzusini amalga oshirish uchun kurashadi.",
+                author: "Masashi Kishimoto",
+                genres: ["Action", "Adventure", "Comedy", "Fantasy"],
+                chaptersList: [
+                    { number: 700, title: "Uzumaki Naruto", date: "2014-11-10" },
+                    { number: 699, title: "Yakuniy jang", date: "2014-11-05" },
+                    { number: 698, title: "Naruto va Sasuke", date: "2014-10-29" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Demon Slayer",
+                cover: "https://tse4.mm.bing.net/th/id/OIP.E40Zu4cGBzn7OYakKeWfMwHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
+                chapters: 205,
+                rating: 4.8,
+                status: "Tugagan",
+                badge: "Yangi",
+                description: "Tanjiro Kamado oilasini qirg'in qilgan iblislardan qasos olishga urinadi.",
+                author: "Koyoharu Gotouge",
+                genres: ["Action", "Supernatural", "Fantasy"],
+                chaptersList: [
+                    { number: 205, title: "Hayot davom etadi", date: "2020-05-18" },
+                    { number: 204, title: "Yorug'lik va qorong'ulik", date: "2020-05-11" },
+                    { number: 203, title: "Qayta tug'ilish", date: "2020-05-04" }
+                ]
+            },
+            {
+                id: 5,
+                title: "My Hero Academia",
+                cover: "https://tse1.explicit.bing.net/th/id/OIP.-YKKfu3sjvOFdXcLhqdAUgHaLp?rs=1&pid=ImgDetMain&o=7&rm=3",
+                chapters: 385,
+                rating: 4.6,
+                status: "Davom etmoqda",
+                badge: "Trend",
+                description: "Quvvatlar yo'q bolaning qahramon maktabiga qabul qilinishi.",
+                author: "Kohei Horikoshi",
+                genres: ["Action", "Superhero", "Comedy"],
+                chaptersList: [
+                    { number: 385, title: "Tomurcaklar", date: "2023-10-22" },
+                    { number: 384, title: "Yosh All For One", date: "2023-10-15" },
+                    { number: 383, title: "Umid", date: "2023-10-08" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Tokyo Revengers",
+                cover: "https://static.animecorner.me/2022/12/tokyo-revengers-manga-final-volume-scaled.jpg",
+                chapters: 278,
+                rating: 4.5,
+                status: "Tugagan",
+                badge: "Yangi",
+                description: "Takemichi vaqt ortqa qaytib, sevgilisining o'limini oldini olishga urinadi.",
+                author: "Ken Wakui",
+                genres: ["Action", "Drama", "Supernatural"],
+                chaptersList: [
+                    { number: 278, title: "O'zgarishlar", date: "2022-11-16" },
+                    { number: 277, title: "Qaytish", date: "2022-11-09" },
+                    { number: 276, title: "Yakuniy qaror", date: "2022-11-02" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Jujutsu Kaisen",
+                cover: "https://tse4.mm.bing.net/th/id/OIP.4BFOY42OU_vh-pLOTd5pawHaNL?rs=1&pid=ImgDetMain&o=7&rm=3",
+                chapters: 224,
+                rating: 4.7,
+                status: "Davom etmoqda",
+                badge: "Mashhur",
+                description: "Yuji Itadori sehrli qo'lyozmani yutib, jujutsu sehrgarlariga qo'shiladi.",
+                author: "Gege Akutami",
+                genres: ["Action", "Supernatural", "Horror"],
+                chaptersList: [
+                    { number: 224, title: "Sakkiz qoplamali qilich", date: "2023-10-23" },
+                    { number: 223, title: "Sukuna rejasi", date: "2023-10-16" },
+                    { number: 222, title: "Gojo qaytadi", date: "2023-10-09" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Chainsaw Man",
+                cover: "https://down-ph.img.susercontent.com/file/17ca8dbf65acf5ae284d6cf6ba368b50",
+                chapters: 119,
+                rating: 4.8,
+                status: "Davom etmoqda",
+                badge: "Trend",
+                description: "Denji va uning iti Pochita birlashib, Chainsaw Man ga aylanadi.",
+                author: "Tatsuki Fujimoto",
+                genres: ["Action", "Supernatural", "Horror", "Comedy"],
+                chaptersList: [
+                    { number: 119, title: "Yangi bosqich", date: "2023-10-24" },
+                    { number: 118, title: "Qaror", date: "2023-10-17" },
+                    { number: 117, title: "Asaki Yuko", date: "2023-10-10" }
+                ]
+            }
+        ];
+
+        // Janrlar ro'yxati
+        const categories = [
+            { name: "Action", icon: "fas fa-fist-raised" },
+            { name: "Adventure", icon: "fas fa-mountain" },
+            { name: "Comedy", icon: "fas fa-laugh" },
+            { name: "Drama", icon: "fas fa-theater-masks" },
+            { name: "Fantasy", icon: "fas fa-dragon" },
+            { name: "Horror", icon: "fas fa-ghost" },
+            { name: "Romance", icon: "fas fa-heart" },
+            { name: "Sci-Fi", icon: "fas fa-rocket" },
+            { name: "Slice of Life", icon: "fas fa-user-friends" },
+            { name: "Sports", icon: "fas fa-basketball-ball" },
+            { name: "Supernatural", icon: "fas fa-magic" },
+            { name: "Mystery", icon: "fas fa-search" }
+        ];
+
+        // Foydalanuvchi ma'lumotlari
+        let user = null;
+        let bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
+        let history = JSON.parse(localStorage.getItem('history')) || [];
+
+        // DOM yuklanganda
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPopularManga();
+            loadCategories();
+            loadNewReleases();
+            
+            // Enter tugmasi bilan qidirish
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchManga();
+                }
+            });
+        });
+
+        // Sahifalarni ko'rsatish
+        function showHome() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('manga-detail-page').style.display = 'none';
+            setActiveNav('home');
+        }
+
+        function showMangaDetail(mangaId) {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('manga-detail-page').style.display = 'block';
+            
+            const manga = mangaData.find(m => m.id === mangaId);
+            if (!manga) return;
+            
+            const detailContent = document.getElementById('manga-detail-content');
+            detailContent.innerHTML = `
+                <div class="manga-detail-content">
+                    <div class="manga-detail-poster">
+                        <img src="${manga.cover}" alt="${manga.title}">
+                    </div>
+                    <div class="manga-detail-info">
+                        <h1 class="manga-detail-title">${manga.title}</h1>
+                        <div class="manga-detail-meta">
+                            <span class="meta-tag">⭐ ${manga.rating}</span>
+                            <span class="meta-tag">${manga.status}</span>
+                            <span class="meta-tag">${manga.chapters} qism</span>
+                            <span class="meta-tag">${manga.author}</span>
+                        </div>
+                        <p>${manga.description}</p>
+                        <div class="manga-detail-meta">
+                            ${manga.genres.map(genre => `<span class="meta-tag">${genre}</span>`).join('')}
+                        </div>
+                        <div class="manga-detail-actions">
+                            <button class="cta-button" onclick="readManga(${manga.id}, 1)">1-qismni o'qish</button>
+                            <button class="action-btn bookmark-btn" onclick="toggleBookmark(${manga.id})">
+                                <i class="fas fa-bookmark"></i> Saqlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chapter-list">
+                    <h3>Barcha qismlar</h3>
+                    ${manga.chaptersList.map(chapter => `
+                        <div class="chapter-item" onclick="readManga(${manga.id}, ${chapter.number})">
+                            <span>${chapter.number} - ${chapter.title}</span>
+                            <span>${chapter.date}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Tarixga qo'shish
+            addToHistory(mangaId);
+        }
+
+        // Navigatsiya aktivligi
+        function setActiveNav(navItem) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if (navItem === 'home') {
+                document.querySelector('.nav-links a:first-child').classList.add('active');
+            }
+        }
+
+        // Mashhur mangalarni yuklash
+        function loadPopularManga() {
+            const mangaGrid = document.getElementById('popular-manga-grid');
+            mangaGrid.innerHTML = '';
+            
+            mangaData.slice(0, 8).forEach(manga => {
+                const mangaCard = createMangaCard(manga);
+                mangaGrid.appendChild(mangaCard);
+            });
+        }
+
+        // Yangi chiqqan mangalarni yuklash
+        function loadNewReleases() {
+            const mangaGrid = document.getElementById('new-releases-grid');
+            mangaGrid.innerHTML = '';
+            
+            // Tasodifiy tartibda chiqarish
+            const shuffled = [...mangaData].sort(() => 0.5 - Math.random());
+            
+            shuffled.slice(0, 8).forEach(manga => {
+                const mangaCard = createMangaCard(manga);
+                mangaGrid.appendChild(mangaCard);
+            });
+        }
+
+        // Manga kartasini yaratish
+        function createMangaCard(manga) {
+            const card = document.createElement('div');
+            card.className = 'manga-card';
+            
+            const isBookmarked = bookmarks.includes(manga.id);
+            
+            card.innerHTML = `
+                <div class="manga-cover" onclick="showMangaDetail(${manga.id})">
+                    <img src="${manga.cover}" alt="${manga.title}">
+                    <div class="manga-badge">${manga.badge}</div>
+                </div>
+                <div class="manga-info">
+                    <div class="manga-title" onclick="showMangaDetail(${manga.id})">${manga.title}</div>
+                    <div class="manga-meta">
+                        <span>${manga.chapters} qism</span>
+                        <span class="manga-rating">⭐ ${manga.rating}</span>
+                    </div>
+                    <div class="manga-actions">
+                        <button class="action-btn read-btn" onclick="event.stopPropagation(); readManga(${manga.id}, 1)">
+                            <i class="fas fa-play"></i> O'qish
+                        </button>
+                        <button class="action-btn bookmark-btn" onclick="event.stopPropagation(); toggleBookmark(${manga.id})">
+                            <i class="fas ${isBookmarked ? 'fa-bookmark' : 'fa-bookmark'}"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Janrlarni yuklash
+        function loadCategories() {
+            const categoriesContainer = document.getElementById('categories-container');
+            categoriesContainer.innerHTML = '';
+            
+            categories.forEach(category => {
+                const categoryElement = document.createElement('button');
+                categoryElement.className = 'category';
+                categoryElement.innerHTML = `
+                    <i class="${category.icon}"></i>
+                    <span>${category.name}</span>
+                `;
+                categoryElement.onclick = () => filterByCategory(category.name);
+                categoriesContainer.appendChild(categoryElement);
+            });
+        }
+
+        // Manga o'qish
+        function readManga(mangaId, chapter) {
+            const manga = mangaData.find(m => m.id === mangaId);
+            showNotification(`"${manga.title}" manga ${chapter}-qismini o'qiyapsiz`);
+            
+            // Tarixga qo'shish
+            addToHistory(mangaId, chapter);
+        }
+
+        // Bookmark qo'shish/o'chirish
+        function toggleBookmark(mangaId) {
+            const index = bookmarks.indexOf(mangaId);
+            const manga = mangaData.find(m => m.id === mangaId);
+            
+            if (index === -1) {
+                bookmarks.push(mangaId);
+                showNotification(`"${manga.title}" saqlanganlarga qo'shildi`);
+            } else {
+                bookmarks.splice(index, 1);
+                showNotification(`"${manga.title}" saqlanganlardan olib tashlandi`);
+            }
+            
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+            loadPopularManga();
+            loadNewReleases();
+        }
+
+        // Tarixga qo'shish
+        function addToHistory(mangaId, chapter = 1) {
+            const existingIndex = history.findIndex(item => item.mangaId === mangaId);
+            const manga = mangaData.find(m => m.id === mangaId);
+            
+            if (existingIndex !== -1) {
+                history[existingIndex].lastRead = new Date().toISOString();
+                history[existingIndex].chapter = chapter;
+            } else {
+                history.push({
+                    mangaId: mangaId,
+                    title: manga.title,
+                    cover: manga.cover,
+                    chapter: chapter,
+                    lastRead: new Date().toISOString()
+                });
+            }
+            
+            localStorage.setItem('history', JSON.stringify(history));
+        }
+
+        // Modal funksiyalari
+        function showLoginModal() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function showRegisterModal() {
+            document.getElementById('register-modal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Foydalanuvchi kirishi
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showNotification('Iltimos, barcha maydonlarni to\'ldiring', 'warning');
+                return;
+            }
+            
+            user = { email: email };
+            closeModal('login-modal');
+            showNotification('Muvaffaqiyatli kirildi!');
+            
+            // Foydalanuvchi interfeysini yangilash
+            document.querySelector('.user-actions').innerHTML = `
+                <a href="#"><i class="fas fa-user"></i> ${email.split('@')[0]}</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+            `;
+        }
+
+        // Ro'yxatdan o'tish
+        function register() {
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            if (!username || !email || !password) {
+                showNotification('Iltimos, barcha maydonlarni to\'ldiring', 'warning');
+                return;
+            }
+            
+            user = { username: username, email: email };
+            closeModal('register-modal');
+            showNotification('Muvaffaqiyatli ro\'yxatdan o\'tildi!');
+            
+            // Foydalanuvchi interfeysini yangilash
+            document.querySelector('.user-actions').innerHTML = `
+                <a href="#"><i class="fas fa-user"></i> ${username}</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+            `;
+        }
+
+        // Chiqish
+        function logout() {
+            user = null;
+            showNotification('Hisobdan chiqildi');
+            
+            // Foydalanuvchi interfeysini yangilash
+            document.querySelector('.user-actions').innerHTML = `
+                <a href="#" onclick="showLoginModal()"><i class="fas fa-user"></i> Kirish</a>
+                <a href="#" onclick="showRegisterModal()"><i class="fas fa-user-plus"></i> Ro'yxatdan o'tish</a>
+            `;
+        }
+
+        // Qidirish
+        function searchManga() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            
+            if (!query) {
+                showNotification('Iltimos, qidiruv so\'zini kiriting', 'warning');
+                return;
+            }
+            
+            const results = mangaData.filter(manga => 
+                manga.title.toLowerCase().includes(query) ||
+                manga.author.toLowerCase().includes(query) ||
+                manga.genres.some(genre => genre.toLowerCase().includes(query))
+            );
+            
+            if (results.length === 0) {
+                showNotification('Hech narsa topilmadi', 'warning');
+                return;
+            }
+            
+            // Natijalarni ko'rsatish
+            const mangaGrid = document.getElementById('popular-manga-grid');
+            mangaGrid.innerHTML = '';
+            
+            results.forEach(manga => {
+                const mangaCard = createMangaCard(manga);
+                mangaGrid.appendChild(mangaCard);
+            });
+            
+            showNotification(`${results.length} ta manga topildi`);
+        }
+
+        // Kategoriya bo'yicha filtrlash
+        function filterByCategory(category) {
+            const results = mangaData.filter(manga => 
+                manga.genres.some(genre => genre === category)
+            );
+            
+            const mangaGrid = document.getElementById('popular-manga-grid');
+            mangaGrid.innerHTML = '';
+            
+            results.forEach(manga => {
+                const mangaCard = createMangaCard(manga);
+                mangaGrid.appendChild(mangaCard);
+            });
+            
+            showNotification(`"${category}" janridagi mangalar`);
+            
+            // Kategoriya tugmalarini yangilash
+            document.querySelectorAll('.category').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.category').classList.add('active');
+        }
+
+        // Obuna bo'lish
+        function subscribe() {
+            const email = document.getElementById('subscribe-email').value;
+            
+            if (!email) {
+                showNotification('Iltimos, email manzilingizni kiriting', 'warning');
+                return;
+            }
+            
+            document.getElementById('subscribe-email').value = '';
+            showNotification('Muvaffaqiyatli obuna bo\'ldingiz!');
+        }
+
+        // Navigatsiya funksiyalari
+        function showTrending() {
+            setActiveNav('trending');
+            showNotification('Trend manga ko\'rsatilmoqda');
+        }
+
+        function showNewReleases() {
+            setActiveNav('new');
+            showNotification('Yangi chiqqan manga ko\'rsatilmoqda');
+        }
+
+        function showCatalog() {
+            setActiveNav('catalog');
+            showNotification('Barcha manga ko\'rsatilmoqda');
+        }
+
+        function showBookmarks() {
+            if (bookmarks.length === 0) {
+                showNotification('Sizda saqlangan manga yo\'q', 'warning');
+                return;
+            }
+            
+            const mangaGrid = document.getElementById('popular-manga-grid');
+            mangaGrid.innerHTML = '';
+            
+            bookmarks.forEach(mangaId => {
+                const manga = mangaData.find(m => m.id === mangaId);
+                if (manga) {
+                    const mangaCard = createMangaCard(manga);
+                    mangaGrid.appendChild(mangaCard);
+                }
+            });
+            
+            setActiveNav('bookmarks');
+            showNotification('Saqlangan manga ko\'rsatilmoqda');
+        }
+
+        function showHistory() {
+            if (history.length === 0) {
+                showNotification('Sizning o\'qish tarixingiz bo\'sh', 'warning');
+                return;
+            }
+            
+            const mangaGrid = document.getElementById('popular-manga-grid');
+            mangaGrid.innerHTML = '';
+            
+            // Tarixni oxirgi o'qilganiga qarab tartiblash
+            const sortedHistory = [...history].sort((a, b) => new Date(b.lastRead) - new Date(a.lastRead));
+            
+            sortedHistory.forEach(item => {
+                const manga = mangaData.find(m => m.id === item.mangaId);
+                if (manga) {
+                    const card = document.createElement('div');
+                    card.className = 'manga-card';
+                    
+                    card.innerHTML = `
+                        <div class="manga-cover" onclick="showMangaDetail(${manga.id})">
+                            <img src="${manga.cover}" alt="${manga.title}">
+                            <div class="manga-badge">Oxirgi: ${item.chapter}</div>
+                        </div>
+                        <div class="manga-info">
+                            <div class="manga-title" onclick="showMangaDetail(${manga.id})">${manga.title}</div>
+                            <div class="manga-meta">
+                                <span>${new Date(item.lastRead).toLocaleDateString()}</span>
+                                <span class="manga-rating">Qism: ${item.chapter}</span>
+                            </div>
+                            <div class="manga-actions">
+                                <button class="action-btn read-btn" onclick="event.stopPropagation(); readManga(${manga.id}, ${item.chapter})">
+                                    <i class="fas fa-play"></i> Davom etish
+                                </button>
+                                <button class="action-btn bookmark-btn" onclick="event.stopPropagation(); toggleBookmark(${manga.id})">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    mangaGrid.appendChild(card);
+                }
+            });
+            
+            setActiveNav('history');
+            showNotification('O\'qish tarixi ko\'rsatilmoqda');
+        }
+
+        // Notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === 'warning') {
+                notification.classList.add('warning');
+            } else if (type === 'error') {
+                notification.classList.add('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Modal tashqarisiga bosganda yopish
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('login-modal');
+            const registerModal = document.getElementById('register-modal');
+            
+            if (event.target === loginModal) {
+                closeModal('login-modal');
+            }
+            if (event.target === registerModal) {
+                closeModal('register-modal');
+            }
+        }
+    </script>
+</body>
+</html>
